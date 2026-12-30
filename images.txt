@@ -4,7 +4,17 @@
 #xhofe/alist:latest
 #支持指定架构
 #--platform=linux/arm64 xiaoyaliu/alist
-      - name: Pull kubeasz default images
+      - name: Login to ACR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ secrets.ALIYUN_REGISTRY }}
+          username: ${{ secrets.ALIYUN_REGISTRY_USER }}
+          password: ${{ secrets.ALIYUN_REGISTRY_PASSWORD }}
+
+      - name: Pull and push images
+        env:
+          REGISTRY: ${{ secrets.ALIYUN_REGISTRY }}        # crpi-...aliyuncs.com
+          NS: ${{ secrets.ALIYUN_NAME_SPACE }}            # 命名空间，如 cx-registry
         run: |
           images=(
             easzlab/kubeasz:3.6.10
@@ -19,13 +29,13 @@
             easzlab/metrics-server:v0.8.0
             easzlab/pause:3.10
           )
-        for img in easzlab/kubeasz:3.6.10 calico/node:v3.28.4 coredns/coredns:1.12.4; do
-  docker pull "$img"                                   # 拉这一个
-  name="${img##*/}"                                    # 取 镜像名:tag，如 kubeasz:3.6.10
-  docker tag "$img" "你的ACR地址/命名空间/$name"        # 打私有仓库标签
-  docker push "你的ACR地址/命名空间/$name"              # 推上去
-  docker rmi "$img" "你的ACR地址/命名空间/$name"        # 立刻删本地，腾出空间
-done
+          for img in "${images[@]}"; do
+            name="${img//\//-}"                            # 斜杠换横杠：calico/cni:tag → calico-cni:tag
+            docker pull "$img" && \
+            docker tag "$img" "$REGISTRY/$NS/$name" && \
+            docker push "$REGISTRY/$NS/$name" && \
+            docker rmi "$img" "$REGISTRY/$NS/$name"        # 推成功就删，不囤镜像防磁盘满
+          done
 
 
 
