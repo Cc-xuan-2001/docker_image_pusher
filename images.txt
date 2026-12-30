@@ -5,5 +5,5 @@
 #支持指定架构
 #--platform=linux/arm64 xiaoyaliu/alist
 easzlab/kubeasz:3.6.10
-easzlab/kubeasz-k8s-bin:v1.35.6
+kubeasz-k8s-bin:v1.35.6
 
