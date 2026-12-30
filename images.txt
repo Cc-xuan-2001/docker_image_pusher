@@ -1,4 +1,4 @@
 calico/cni:v3.28.4
 coredns/coredns:1.12.4
 #easzlab/k8s-dns-node-cache:1.26.4
-easzlab/metrics-server:v0.8.0
+metrics-server:v0.8.0
