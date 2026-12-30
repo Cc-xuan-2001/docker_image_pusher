@@ -4,30 +4,21 @@
 #xhofe/alist:latest
 #支持指定架构
 #--platform=linux/arm64 xiaoyaliu/alist
-     
-
       - name: Pull and push images
         run: |
+          PREFIX="${{ secrets.ALIYUN_REGISTRY }}/${{ secrets.ALIYUN_NAME_SPACE }}"
           images=(
             easzlab/kubeasz:3.6.10
-            easzlab/kubeasz-k8s-bin:v1.35.6
-            easzlab/kubeasz-ext-bin:1.13.3
             registry:2
             calico/cni:v3.28.4
-            calico/kube-controllers:v3.28.4
             calico/node:v3.28.4
             coredns/coredns:1.12.4
-            easzlab/k8s-dns-node-cache:1.26.4
-            easzlab/metrics-server:v0.8.0
             easzlab/pause:3.10
           )
           for img in "${images[@]}"; do
-            name="${img//\//-}"                            # 斜杠换横杠：calico/cni:tag → calico-cni:tag
+            name="${img//\//-}"
             docker pull "$img" && \
-            docker tag "$img" "$REGISTRY/$NS/$name" && \
-            docker push "$REGISTRY/$NS/$name" && \
-            docker rmi "$img" "$REGISTRY/$NS/$name"        # 推成功就删，不囤镜像防磁盘满
+            docker tag "$img" "$PREFIX/$name" && \
+            docker push "$PREFIX/$name" && \
+            docker rmi "$img" "$PREFIX/$name"
           done
-
-
-
