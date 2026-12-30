@@ -4,17 +4,9 @@
 #xhofe/alist:latest
 #支持指定架构
 #--platform=linux/arm64 xiaoyaliu/alist
-      - name: Login to ACR
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ secrets.ALIYUN_REGISTRY }}
-          username: ${{ secrets.ALIYUN_REGISTRY_USER }}
-          password: ${{ secrets.ALIYUN_REGISTRY_PASSWORD }}
+     
 
       - name: Pull and push images
-        env:
-          REGISTRY: ${{ secrets.ALIYUN_REGISTRY }}        # crpi-...aliyuncs.com
-          NS: ${{ secrets.ALIYUN_NAME_SPACE }}            # 命名空间，如 cx-registry
         run: |
           images=(
             easzlab/kubeasz:3.6.10
