@@ -4,6 +4,15 @@
 #xhofe/alist:latest
 #支持指定架构
 #--platform=linux/arm64 xiaoyaliu/alist
-easzlab/kubeasz:3.6.10
-easzlab/kubeasz-k8s-bin:1.35.6
+easzlab/kubeasz:3.6.10                 # kubeasz 主程序镜像（-S 也用它起容器）
+easzlab/kubeasz-k8s-bin:v1.35.6        # K8s 二进制（run --rm 拷出来，不常驻）
+easzlab/kubeasz-ext-bin:1.13.3         # etcdctl 等额外二进制（拷出来，不常驻）
+registry:2                             # 本地私有仓库（起 local_registry 容器）
+calico/cni:v3.28.4                     # Calico CNI
+calico/kube-controllers:v3.28.4        # Calico 控制器
+calico/node:v3.28.4                    # Calico 节点代理
+coredns/coredns:1.12.4                 # DNS
+easzlab/k8s-dns-node-cache:1.26.4      # NodeLocalDNS 缓存
+easzlab/metrics-server:v0.8.0          # 指标服务
+easzlab/pause:3.10                     # Pod 基础暂停容器
 
