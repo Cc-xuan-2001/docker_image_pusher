@@ -1,2 +1,3 @@
 calico/cni:v3.28.4
 coredns/coredns:1.12.4
+easzlab/k8s-dns-node-cache:1.26.4
